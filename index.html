@@ -4,7 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#063d30">
-<title>Hệ thống quản lý tình hình tư tưởng quân nhân</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Quản lý tư tưởng"><title>Hệ thống quản lý tình hình tư tưởng quân nhân</title>
 <style>
 :root{
   --green-950:#032f26;--green-900:#064536;--green-800:#086348;--green-700:#087b50;
@@ -1451,7 +1455,25 @@ body {
 <body>
 <header>
   <div class="top-banner"><img src="banner-top.png" alt="Banner hệ thống quản lý tình hình tư tưởng quân nhân"></div>
-  <div class="top-tools"><span>👤 <strong id="topUserName">admin</strong>　⌄</span><span>▦ <span id="today"></span></span><span>🔒 Đăng xuất</span></div>
+  <div class="top-tools">
+
+  <button id="installAppBtn" style="
+    display:none;
+    background:linear-gradient(135deg,#ffe77a,#d5a928);
+    color:#173d2d;
+    border:0;
+    border-radius:7px;
+    padding:8px 13px;
+    font-weight:bold;
+    cursor:pointer;">
+    ⬇ CÀI ĐẶT ỨNG DỤNG
+  </button>
+
+  <span>👤 <strong id="topUserName">admin</strong>　⌄</span>
+  <span>▦ <span id="today"></span></span>
+  <span>🔒 Đăng xuất</span>
+
+</div> Đăng xuất</span></div>
 </header>
 
 <div class="app">
@@ -1845,5 +1867,44 @@ apiCall('kiemTraKetNoi').then(r=>{if(!r.success)notify(r.message||'Không kết 
     if(el) el.textContent = ten;
   }
 })();
-</script></body>
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(() => console.log('PWA đã sẵn sàng'))
+      .catch(err => console.error('Lỗi PWA:', err));
+  });
+}
+</script><script>
+let deferredInstallPrompt = null;
+const installBtn = document.getElementById('installAppBtn');
+
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  if (installBtn) installBtn.style.display = 'inline-block';
+});
+
+if (installBtn) {
+  installBtn.addEventListener('click', async () => {
+    if (!deferredInstallPrompt) return;
+
+    deferredInstallPrompt.prompt();
+    const result = await deferredInstallPrompt.userChoice;
+
+    if (result.outcome === 'accepted') {
+      installBtn.style.display = 'none';
+    }
+    deferredInstallPrompt = null;
+  });
+}
+
+window.addEventListener('appinstalled', () => {
+  if (installBtn) installBtn.style.display = 'none';
+});
+</script>
+
+</body>
 </html>

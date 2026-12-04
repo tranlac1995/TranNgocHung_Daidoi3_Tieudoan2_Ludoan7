@@ -1,0 +1,110 @@
+﻿
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản trị hệ thống</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#092d24,#14543c,#071e19);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;padding:20px
+}
+.panel{
+  width:100%;max-width:420px;padding:35px 28px;
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:18px;text-align:center;
+  box-shadow:0 15px 45px rgba(0,0,0,.3)
+}
+.logo{font-size:45px;margin-bottom:12px}
+h2{font-size:22px;margin:8px 0;color:#f5d77b}
+.sub{font-size:13px;color:#d4e3d9;margin-bottom:25px}
+input{
+  width:100%;padding:14px;margin:8px 0;
+  border:1px solid #9bb6a6;border-radius:9px;
+  background:#fff;font-size:15px;outline:none
+}
+button{
+  width:100%;padding:14px;margin-top:14px;
+  border:0;border-radius:9px;
+  background:#d5ad50;color:#17291e;
+  font-weight:bold;font-size:15px;cursor:pointer
+}
+button:hover{background:#f0ce76}
+.message{margin-top:15px;color:#ffd0c8;font-size:14px}
+.welcome{display:none}
+.welcome h2{font-size:25px}
+.name{font-size:22px;color:#f5d77b;font-weight:bold;margin:18px 0}
+.logout{background:#e6e6e6;color:#26352b}
+.home{display:block;margin-top:22px;color:#f5d77b;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="panel">
+  <div class="logo">🔐</div>
+  <h2>QUẢN TRỊ HỆ THỐNG</h2>
+  <div class="sub">HỆ THỐNG QUẢN LÝ TÌNH HÌNH TƯ TƯỞNG QUÂN NHÂN</div>
+
+  <div id="loginBox">
+    <input id="username" placeholder="Tên đăng nhập" autocomplete="username">
+    <input id="password" type="password" placeholder="Mật khẩu" autocomplete="current-password">
+    <button onclick="login()">ĐĂNG NHẬP</button>
+    <div class="message" id="message"></div>
+  </div>
+
+  <div class="welcome" id="welcomeBox">
+    <h2>ĐĂNG NHẬP THÀNH CÔNG</h2>
+    <div style="font-size:42px;margin:20px">👋</div>
+    <div>Xin chào đồng chí</div>
+    <div class="name">Trần Ngọc Hùng</div>
+    <div class="sub">Chúc đồng chí một ngày làm việc hiệu quả!</div>
+    <button class="logout" onclick="logout()">ĐĂNG XUẤT</button>
+  </div>
+
+  <a class="home" href="index.html">← Trở về trang chủ</a>
+</div>
+
+<script>
+const ADMIN_USERNAME = "admin";
+const ADMIN_PASSWORD = "123456";
+
+
+function login(){
+  const user = document.getElementById("username").value.trim();
+  const pass = document.getElementById("password").value;
+
+  if(user === ADMIN_USERNAME && pass === ADMIN_PASSWORD){
+
+    // Lưu tên quản trị để hiển thị ở trang index.html
+    localStorage.setItem("tenQuanTri", "Trần Ngọc Hùng");
+
+    // Hiển thị thông báo đăng nhập thành công
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("welcomeBox").style.display = "block";
+
+  }else{
+    document.getElementById("message").textContent =
+      "Tên đăng nhập hoặc mật khẩu không đúng!";
+  }
+}
+
+function logout(){
+
+  // Xóa tên quản trị khỏi bộ nhớ trình duyệt
+  localStorage.removeItem("tenQuanTri");
+
+  // Trở về màn hình đăng nhập
+  document.getElementById("welcomeBox").style.display = "none";
+  document.getElementById("loginBox").style.display = "block";
+
+  document.getElementById("password").value = "";
+  document.getElementById("message").textContent = "";
+}
+</script>
+</body>
+</html>
